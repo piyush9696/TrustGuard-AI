@@ -20,16 +20,9 @@ public class RateLimitConfig
 {
     @Bean
     public RedisClient rateLimitRedisClient(
-            @Value("${spring.data.redis.host}") String host,
-            @Value("${spring.data.redis.port}") int port)
+            @Value("${trustguard.redis.url}") String redisUrl)
     {
-        RedisURI redisURI =
-                RedisURI.builder()
-                        .withHost(host)
-                        .withPort(port)
-                        .build();
-
-        return RedisClient.create(redisURI);
+        return RedisClient.create(RedisURI.create(redisUrl));
     }
 
     @Bean
