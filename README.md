@@ -1,222 +1,57 @@
 # TrustGuard AI
 
-AI-powered scam and phishing detection platform.
+TrustGuard AI helps identify potential scams and phishing attempts in messages and URLs using rule-based analysis, threat intelligence, and AI.
 
-TrustGuard AI analyzes suspicious messages and URLs using rule-based security analysis, threat intelligence, and AI to identify potential scams and phishing attempts.
+## Live links
+
+- **Application:** [trust-guard-ai-five.vercel.app](https://trust-guard-ai-five.vercel.app)
+- **Backend health:** [TrustGuard API](https://trustguard-ai-u6wa.onrender.com/api/health)
+- **GitHub:** [piyush9696/TrustGuard-AI](https://github.com/piyush9696/TrustGuard-AI)
+
 
 ## Features
 
-- User registration and login
-- JWT authentication
-- BCrypt password hashing
-- AI-powered scam detection
-- Suspicious URL analysis
-- Rule-based risk detection
-- Threat intelligence integration
-- Redis-based rate limiting
-- PostgreSQL database
-- React frontend
-- Spring Boot REST API
-- Risk score and security recommendations
+- Account registration and login
+- JWT authentication and BCrypt password hashing
+- Scam and phishing analysis for messages and URLs
+- Rule-based risk detection and Google Web Risk checks
+- AI-powered analysis with risk scores, red flags, explanations, and recommendations
+- Redis-backed rate limiting and PostgreSQL persistence
 
-## Tech Stack
+## How to use
 
-### Backend
+1. Open the [TrustGuard AI application](https://trust-guard-ai-five.vercel.app).
+2. Create an account or log in.
+3. Submit a suspicious message or URL for analysis.
+4. Review the risk score, explanation, red flags, and recommendations.
 
-- Java
-- Spring Boot
-- Spring Security
-- JWT
-- Spring Data JPA
-- Hibernate
-- PostgreSQL
-- Redis
-- Maven
-- Lombok
+## Technology
 
-### Frontend
+- **Frontend:** React, Vite, JavaScript, CSS
+- **Backend:** Java 17, Spring Boot, Spring Security, Spring Data JPA
+- **Data and rate limiting:** PostgreSQL, Redis
+- **Integrations:** Groq API, Google Web Risk
+- **Hosting:** Vercel and Render
 
-- React
-- Vite
-- JavaScript
-- CSS
+## API overview
 
-### Security and AI
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check backend availability |
+| `POST` | `/api/auth/register` | Register an account |
+| `POST` | `/api/auth/login` | Log in and receive a JWT |
+| `POST` | `/api/analyze` | Analyze suspicious content; requires a JWT |
 
-- JWT Authentication
-- BCrypt
-- Rule-based analysis
-- URL analysis
-- Threat intelligence
-- AI API
-- Redis rate limiting
+Analysis requests accept text or a URL and return a risk assessment with recommendations.
 
+## Deployment
 
-## Installation
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- Java
-- Maven
-- Node.js
-- npm
-- PostgreSQL
-- Docker
-- Git
-
-### Clone the Repository
-
-git clone https://github.com/piyush9696/TrustGuard-AI.git
-cd TrustGuard-AI
-
-
-
-## Database Setup
-
-Create a PostgreSQL database named:
-trustguard
-
-## Redis Setup 
-
-Start Redis using Docker
-docker run --name trustguard-redis -p 6379:6379 -d redis
-
-If the container already exists:
-docker start trustguard-redis
-
-### Environment Variables
-
-Create the required environment variables for the backend.
-
-These include:
-
-- PostgreSQL username
-- PostgreSQL password
-- JWT secret
-- AI API key
-- Threat intelligence API key
-
-### Start the Backend
-
-Open a terminal and go to the backend directory:
-
-```bash
-cd backend
-```
-
-Run the Spring Boot application:
-
-```bash
-mvn spring-boot:run
-```
-
-The backend will start at:
-
-http://localhost:8080
-
-### Start the Frontend
-
-Open another terminal and go to the frontend directory:
-
-```bash
-cd frontend
-```
-
-Install the dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-The frontend will start at:
-
-http://localhost:5173
-
-### Open the Application
-
-Open the following URL in your browser:
-
-http://localhost:5173
-
-You can now create an account, log in, and use the TrustGuard AI analysis features.
-
-## Usage
-
-1. Create an account.
-2. Log in using your credentials.
-3. Enter suspicious text or a URL.
-4. Submit the content for analysis.
-5. TrustGuard analyzes the input using its security analysis pipeline.
-6. Review the risk assessment and recommendations.
-
-## API Endpoints
-
-### Register
-
-```http
-POST /api/auth/register
-```
-
-### Login
-
-```http
-POST /api/auth/login
-```
-
-### Analyze
-
-```http
-POST /api/analyze
-```
-
-The analysis endpoint requires a valid JWT token.
-
-```http
-Authorization: Bearer <JWT_TOKEN>
-```
-
-## Security
-
-TrustGuard AI uses:
-
-- JWT authentication
-- BCrypt password hashing
-- Input validation
-- Redis-based rate limiting
-- URL analysis
-- Rule-based security analysis
-- Threat intelligence
-- AI-powered analysis
-
-## Future Improvements
-
-- Browser extension
-- Analysis history
-- User dashboard
-- Improved URL reputation analysis
-- Additional threat intelligence sources
-- Improved AI analysis
-- Automated testing
-- Docker Compose setup
+The backend deployment configuration is documented in [`trustguard/DEPLOYMENT.md`](trustguard/DEPLOYMENT.md).
 
 ## Disclaimer
 
-TrustGuard AI is an educational and defensive cybersecurity project.
-
-The results generated by the application should not be treated as a guaranteed determination that a URL or message is malicious or safe.
+TrustGuard AI is an educational and defensive cybersecurity project. Its results are indicators, not a guarantee that content is malicious or safe. Verify suspicious activity through trusted channels.
 
 ## Author
 
-Piyush Shukla
-
-B.Tech Computer Science Engineering
-
-GitHub: https://github.com/piyush9696
+[Piyush Shukla](https://github.com/piyush9696)
